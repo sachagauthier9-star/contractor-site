@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type ReactNode } from "react";
 import Image from "next/image";
 import ContactForm from "./components/ContactForm";
 
@@ -138,7 +138,7 @@ const faqSchemaData = {
   ],
 };
 
-export default function Home() {
+export default function Home({ reviewsSection }: { reviewsSection: ReactNode }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [currentAboutImageIndex, setCurrentAboutImageIndex] = useState(0);
 
@@ -208,6 +208,9 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        {/* Google Business Profile rating */}
+        {reviewsSection}
 
         {/* Services Section with Visual Cards */}
         <section id="services" className="py-20 px-6 max-w-7xl mx-auto scroll-mt-16">

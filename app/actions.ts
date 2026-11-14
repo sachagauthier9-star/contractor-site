@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { Resend } from "resend";
+import { TRACKING_FIELDS } from "./lib/tracking";
 
 const PROJECT_TYPES = [
   "Kitchen Renovation",
@@ -57,8 +58,9 @@ function escapeHtml(value: string) {
 export async function sendContactEmail(formData: FormData) {
   // Honeypot: real visitors never see or fill this field, bots usually do.
   // Pretend it worked so bots don't learn they were caught.
+  // lead: false keeps these from being counted as real leads in analytics.
   if (getField(formData, "website", 200)) {
-    return { success: true };
+    return { success: true, lead: false };
   }
 
   const requestHeaders = await headers();
@@ -98,6 +100,19 @@ export async function sendContactEmail(formData: FormData) {
 
   const resend = new Resend(apiKey);
 
+  // Ad campaign details saved in the visitor's browser, shown in the email so each lead
+  // can be traced to the ad, campaign or page it came from.
+  const sourceRows = TRACKING_FIELDS.map((key) => ({
+    key,
+    value: getField(formData, key, 300),
+  }))
+    .filter(({ value }) => value)
+    .map(
+      ({ key, value }) =>
+        `<p style="margin:2px 0"><strong>${escapeHtml(key)}:</strong> ${escapeHtml(value)}</p>`
+    )
+    .join("");
+
   // Line breaks are removed from the subject so it stays a single line.
   const subjectName = name.replace(/[\r\n]+/g, " ");
 
@@ -115,10 +130,11 @@ export async function sendContactEmail(formData: FormData) {
         <p><strong>Project Type:</strong> ${escapeHtml(projectType)}</p>
         <p><strong>Message:</strong></p>
         <p style="white-space: pre-wrap">${escapeHtml(message)}</p>
+        ${sourceRows ? `<hr /><h3>Lead Source</h3>${sourceRows}` : ""}
       `,
     });
 
-    return { success: true };
+    return { success: true, lead: true };
   } catch (error) {
     console.error("Resend error:", error);
     return { success: false, error: "Failed to send message." };

@@ -1,8 +1,40 @@
+import Link from "next/link";
+
 export default function Footer() {
   return (
     <footer className="bg-slate-900 text-slate-400 py-10 px-6 text-center text-sm">
       <div className="max-w-4xl mx-auto space-y-4">
-        <div className="flex justify-center items-center gap-6 text-base font-medium text-slate-300">
+        <div className="flex flex-wrap justify-center items-center gap-x-6 gap-y-3 text-base font-medium text-slate-300">
+          <a
+            href="tel:+16138676044"
+            className="hover:text-white transition flex items-center gap-2"
+          >
+            <svg
+              className="w-5 h-5 fill-current"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z" />
+            </svg>
+            <span>(613) 867-6044</span>
+          </a>
+
+          <a
+            href="mailto:info@whitepineconstruction.ca"
+            className="hover:text-white transition flex items-center gap-2"
+          >
+            <svg
+              className="w-5 h-5 fill-current"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.24-8 5-8-5V6l8 5 8-5v2.24z" />
+            </svg>
+            <span>info@whitepineconstruction.ca</span>
+          </a>
+
           <a
             href="https://www.instagram.com/whitepine_construction "
             target="_blank"
@@ -23,6 +55,10 @@ export default function Footer() {
 
         <p className="text-slate-500 text-xs">
           &copy; {new Date().getFullYear()} White Pine Construction Ottawa Inc. All rights reserved.
+          {" · "}
+          <Link href="/privacy-policy" className="hover:text-slate-300 underline transition">
+            Privacy Policy
+          </Link>
         </p>
       </div>
     </footer>
