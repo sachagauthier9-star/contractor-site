@@ -209,9 +209,6 @@ export default function Home({ reviewsSection }: { reviewsSection: ReactNode }) 
           </div>
         </section>
 
-        {/* Google Business Profile rating */}
-        {reviewsSection}
-
         {/* Services Section with Visual Cards */}
         <section id="services" className="py-20 px-6 max-w-7xl mx-auto scroll-mt-16">
           <div className="text-center mb-12">
@@ -343,6 +340,9 @@ export default function Home({ reviewsSection }: { reviewsSection: ReactNode }) 
             </a>
           </div>
         </section>
+
+        {/* Google Business Profile rating and reviews */}
+        {reviewsSection}
 
         {/* About Us Section with Image Slider */}
         <section id="about" className="py-20 px-6 max-w-5xl mx-auto scroll-mt-16 border-t border-slate-200">
